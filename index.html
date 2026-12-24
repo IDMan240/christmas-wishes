@@ -1,0 +1,1239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#06111b">
+  <title>Merry Christmas | WHITEMAN H.</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #06111b;
+      color: #f8fafc;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .top {
+      position: fixed;
+      z-index: 2;
+      top: max(16px, env(safe-area-inset-top));
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .title {
+      padding: 9px 17px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 30px;
+      background: rgba(3,12,20,.58);
+      box-shadow: 0 8px 28px rgba(0,0,0,.2);
+      backdrop-filter: blur(12px);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    /* Santa's flying chariot */
+    #santa {
+      position: fixed;
+      z-index: 5;
+      top: 13%;
+      left: 0;
+      white-space: nowrap;
+      font-size: clamp(30px, 7vw, 54px);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-100%);
+      filter: drop-shadow(0 0 12px rgba(255,207,111,.8));
+    }
+
+    #santa.fly {
+      opacity: 1;
+      animation: santaFlight 15s linear forwards;
+    }
+
+    @keyframes santaFlight {
+      0% {
+        transform: translateX(-100%) translateY(0) rotate(-3deg);
+      }
+      25% {
+        transform: translateX(25vw) translateY(-13px) rotate(1deg);
+      }
+      50% {
+        transform: translateX(55vw) translateY(5px) rotate(-2deg);
+      }
+      75% {
+        transform: translateX(85vw) translateY(-12px) rotate(2deg);
+      }
+      100% {
+        transform: translateX(150vw) translateY(0) rotate(0deg);
+      }
+    }
+
+    /* Christmas wishes */
+    #message {
+      position: fixed;
+      z-index: 4;
+      left: 50%;
+      bottom: max(82px, calc(env(safe-area-inset-bottom) + 75px));
+      width: min(92%, 590px);
+      padding: 19px 17px;
+      text-align: center;
+      border: 1px solid rgba(255,214,120,.48);
+      border-radius: 19px;
+      background: linear-gradient(
+        135deg,
+        rgba(3,18,25,.88),
+        rgba(21,37,39,.82)
+      );
+      box-shadow: 0 0 32px rgba(255,190,83,.15);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 25px);
+      pointer-events: none;
+    }
+
+    #message.show {
+      visibility: visible;
+      animation: messageReveal 2s ease forwards;
+    }
+
+    @keyframes messageReveal {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 25px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    .wish-heading {
+      margin: 0 0 12px;
+      color: #ffdf91;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 5vw, 36px);
+      text-shadow: 0 0 12px rgba(255,196,88,.7);
+      animation: goldenGlow 2.8s ease-in-out infinite alternate;
+    }
+
+    .wish-text {
+      margin: 0;
+      color: #fff8e8;
+      font-family: Georgia, serif;
+      font-size: clamp(14px, 3.5vw, 19px);
+      line-height: 1.6;
+      opacity: 0;
+      animation: textReveal 1.8s ease 1s forwards;
+    }
+
+    .warm-wishes {
+      margin: 13px 0 0;
+      color: #e9c58a;
+      font-family: Georgia, serif;
+      font-size: 15px;
+      font-style: italic;
+      opacity: 0;
+      animation: textReveal 1.8s ease 2.3s forwards;
+    }
+
+    .signature {
+      margin: 8px 0 0;
+      color: #ffe0a1;
+      font-family: Georgia, serif;
+      font-size: clamp(18px, 4vw, 23px);
+      font-weight: bold;
+      text-shadow: 0 0 13px rgba(255,195,95,.65);
+      opacity: 0;
+      animation:
+        signatureReveal 1.8s ease 3.3s forwards,
+        goldenGlow 3s ease-in-out 5.3s infinite alternate;
+    }
+
+    @keyframes textReveal {
+      to { opacity: 1; }
+    }
+
+    @keyframes signatureReveal {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes goldenGlow {
+      from {
+        text-shadow: 0 0 7px rgba(204,147,57,.7);
+      }
+      to {
+        text-shadow:
+          0 0 18px #ffe0a1,
+          0 0 30px rgba(212,155,67,.8);
+      }
+    }
+
+    .bottom {
+      position: fixed;
+      z-index: 6;
+      left: 0;
+      right: 0;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .bottom button {
+      pointer-events: auto;
+    }
+
+    #replay, #musicButton {
+      border: 1px solid rgba(255,214,120,.42);
+      border-radius: 30px;
+      padding: 11px 19px;
+      color: #ffe4a3;
+      background: rgba(8,20,29,.88);
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0,0,0,.3);
+      backdrop-filter: blur(12px);
+    }
+
+    #replay:active, #musicButton:active {
+      transform: scale(.97);
+    }
+
+    #musicButton {
+      position: fixed;
+      z-index: 7;
+      top: max(15px, env(safe-area-inset-top));
+      right: 14px;
+    }
+
+    .hint {
+      margin: 0;
+      padding: 6px 12px;
+      border-radius: 20px;
+      color: rgba(226,238,248,.72);
+      background: rgba(3,12,20,.45);
+      font-size: 10px;
+      letter-spacing: .02em;
+    }
+
+    #error {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      background: #06111b;
+    }
+
+    .error-card {
+      max-width: 420px;
+      padding: 22px;
+      border: 1px solid rgba(248,113,113,.35);
+      border-radius: 18px;
+      background: #101d2a;
+      text-align: center;
+    }
+
+    .error-card h2 {
+      margin: 0 0 8px;
+      color: #fca5a5;
+      font-size: 17px;
+    }
+
+    .error-card p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (max-height: 650px) {
+      #message {
+        bottom: 76px;
+        padding: 12px;
+      }
+
+      .wish-heading { margin-bottom: 6px; }
+      .warm-wishes { margin-top: 7px; }
+      #santa { top: 8%; }
+    }
+
+    @media (max-width: 380px) {
+      #message {
+        width: 94%;
+        padding: 13px 12px;
+      }
+
+      .wish-text {
+        font-size: 14px;
+      }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <canvas id="scene" aria-label="Animated 3D Christmas tree"></canvas>
+
+  <header class="top">
+    <div class="title">Merry Christmas</div>
+  </header>
+
+  <div id="santa" aria-hidden="true">🎅 🛷 🦌 🦌</div>
+
+  <button id="musicButton" type="button">♫ Play Christmas Music</button>
+
+  <section id="message" aria-live="polite">
+    <h1 class="wish-heading">Merry Christmas ✨</h1>
+
+    <p class="wish-text">
+      Sharing the wonder and grace of the season—have a blessed Christmas and New Year.
+    </p>
+
+    <p class="warm-wishes">With warm wishes,</p>
+
+    <p class="signature">WHITEMAN H. ❤️</p>
+  </section>
+
+  <div class="bottom">
+    <button id="replay" type="button">Replay Animation</button>
+    <p class="hint">Drag to rotate · Pinch or scroll to zoom</p>
+  </div>
+
+  <div id="error" role="alert">
+    <div class="error-card">
+      <h2>Unable to start the 3D scene</h2>
+      <p id="error-message">
+        Please open this page in a browser with WebGL enabled and an internet connection.
+      </p>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    const canvas = document.getElementById("scene");
+    const errorPanel = document.getElementById("error");
+    const errorMessage = document.getElementById("error-message");
+    const replayButton = document.getElementById("replay");
+    const santa = document.getElementById("santa");
+    const message = document.getElementById("message");
+    const musicButton = document.getElementById("musicButton");
+
+    const BASE_Y = -2.75;
+    const TREE_HEIGHT = 5.85;
+    const TURNS = 6.5;
+    const GROW_MS = 4600;
+
+    const clamp = THREE.MathUtils.clamp;
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+    function showError(messageText) {
+      errorMessage.textContent =
+        messageText || "WebGL could not be initialized.";
+      errorPanel.style.display = "flex";
+    }
+
+    function radiusAt(p) {
+      return 2.35 * Math.pow(1 - clamp(p, 0, 1), 0.86) + 0.04;
+    }
+
+    function garlandPoint(p) {
+      const r = radiusAt(p) + 0.13;
+      const a = 2 * Math.PI * TURNS * p;
+
+      return new THREE.Vector3(
+        r * Math.sin(a),
+        BASE_Y + TREE_HEIGHT * p,
+        r * Math.cos(a)
+      );
+    }
+
+    let renderer;
+
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: false,
+        powerPreference: "default"
+      });
+
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio || 1, 1.5)
+      );
+
+      renderer.setSize(
+        window.innerWidth,
+        window.innerHeight,
+        false
+      );
+
+      renderer.shadowMap.enabled = false;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.2;
+
+    } catch (error) {
+      showError(
+        "Your browser could not create a WebGL renderer. Try Chrome and make sure hardware acceleration is enabled."
+      );
+      throw error;
+    }
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#06111b");
+    scene.fog = new THREE.FogExp2("#071722", 0.035);
+
+    const camera = new THREE.PerspectiveCamera(
+      39,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100
+    );
+
+    camera.position.set(0, 0.12, 10.9);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.target.set(0, 0.05, 0);
+    controls.minDistance = 5.4;
+    controls.maxDistance = 16;
+    controls.maxPolarAngle = Math.PI * 0.53;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.32;
+    controls.enablePan = false;
+
+    scene.add(new THREE.AmbientLight("#a6c9df", 0.7));
+    scene.add(new THREE.HemisphereLight("#c6e8ff", "#14271f", 1.0));
+
+    const keyLight = new THREE.DirectionalLight("#fff0d0", 2.0);
+    keyLight.position.set(5, 8, 6);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight("#5b9fc1", 1.0);
+    rimLight.position.set(-6, 3, -5);
+    scene.add(rimLight);
+
+    const starLight = new THREE.PointLight("#ffdc75", 0, 10, 1.6);
+    starLight.position.set(0, BASE_Y + TREE_HEIGHT + 0.35, 0);
+    scene.add(starLight);
+
+    /* SOFT SNOW GLOW */
+
+    const glowCanvas = document.createElement("canvas");
+    glowCanvas.width = glowCanvas.height = 256;
+
+    const ctx = glowCanvas.getContext("2d");
+
+    const gradient = ctx.createRadialGradient(
+      128, 128, 5, 128, 128, 128
+    );
+
+    gradient.addColorStop(0, "rgba(245,250,255,1)");
+    gradient.addColorStop(0.3, "rgba(194,222,242,.8)");
+    gradient.addColorStop(0.68, "rgba(66,112,145,.28)");
+    gradient.addColorStop(1, "rgba(6,17,27,0)");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 256, 256);
+
+    const floorGlow = new THREE.Mesh(
+      new THREE.PlaneGeometry(18, 18),
+      new THREE.MeshBasicMaterial({
+        map: new THREE.CanvasTexture(glowCanvas),
+        transparent: true,
+        depthWrite: false
+      })
+    );
+
+    floorGlow.rotation.x = -Math.PI / 2;
+    floorGlow.position.y = BASE_Y - 0.16;
+    scene.add(floorGlow);
+
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(5.7, 64),
+      new THREE.MeshStandardMaterial({
+        color: "#dcebf4",
+        roughness: 1,
+        metalness: 0
+      })
+    );
+
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = BASE_Y - 0.19;
+    scene.add(floor);
+
+    /* TREE TRUNK */
+
+    const trunk = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.16, 0.25, 0.72, 12),
+      new THREE.MeshStandardMaterial({
+        color: "#4a2a18",
+        roughness: 0.95
+      })
+    );
+
+    trunk.position.y = BASE_Y + 0.12;
+    trunk.scale.setScalar(0.0001);
+    scene.add(trunk);
+
+    /* EVERGREEN FOLIAGE */
+
+    const foliageCount = 520;
+
+    const foliageGeometry = new THREE.ConeGeometry(
+      0.34, 0.76, 7
+    );
+
+    const foliageMaterial = new THREE.MeshStandardMaterial({
+      color: "#176238",
+      roughness: 0.82,
+      metalness: 0.02
+    });
+
+    const foliage = new THREE.InstancedMesh(
+      foliageGeometry,
+      foliageMaterial,
+      foliageCount
+    );
+
+    const dummy = new THREE.Object3D();
+    const color = new THREE.Color();
+    const foliageItems = [];
+
+    for (let i = 0; i < foliageCount; i++) {
+      const p = Math.pow(i / foliageCount, 0.92);
+      const angle = i * 2.39996 + (Math.random() - 0.5) * 0.34;
+      const r = radiusAt(p) * (0.72 + Math.random() * 0.32);
+
+      const y = BASE_Y + 0.22 + p * (TREE_HEIGHT - 0.35);
+
+      const position = new THREE.Vector3(
+        Math.cos(angle) * r,
+        y,
+        Math.sin(angle) * r
+      );
+
+      const rotation = new THREE.Euler(
+        Math.sin(angle) * 0.72 + (Math.random() - 0.5) * 0.22,
+        -angle,
+        -Math.cos(angle) * 0.72 + (Math.random() - 0.5) * 0.22
+      );
+
+      const scale = (1.12 - p * 0.58) *
+        (0.78 + Math.random() * 0.38);
+
+      dummy.position.copy(position);
+      dummy.rotation.copy(rotation);
+      dummy.scale.setScalar(scale);
+      dummy.updateMatrix();
+
+      foliage.setMatrixAt(i, dummy.matrix);
+
+      const shade = 0.78 + Math.random() * 0.38;
+
+      color.setRGB(
+        0.055 * shade,
+        0.27 * shade,
+        0.12 * shade
+      );
+
+      foliage.setColorAt(i, color);
+
+      foliageItems.push({
+        p,
+        position,
+        rotation,
+        scale
+      });
+    }
+
+    foliage.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    scene.add(foliage);
+
+    /* GOLD SPIRAL GARLAND */
+
+    const garlandPoints = [];
+
+    for (let i = 0; i <= 240; i++) {
+      garlandPoints.push(garlandPoint(i / 240));
+    }
+
+    const garlandCurve = new THREE.CatmullRomCurve3(
+      garlandPoints
+    );
+
+    const garlandGeometry = new THREE.TubeGeometry(
+      garlandCurve, 260, 0.023, 7, false
+    );
+
+    const garland = new THREE.Mesh(
+      garlandGeometry,
+      new THREE.MeshStandardMaterial({
+        color: "#ffd66b",
+        emissive: "#d88b18",
+        emissiveIntensity: 1.0,
+        roughness: 0.32,
+        metalness: 0.55
+      })
+    );
+
+    garland.geometry.setDrawRange(0, 0);
+    scene.add(garland);
+
+    const garlandIndexCount = garland.geometry.index
+      ? garland.geometry.index.count
+      : garland.geometry.attributes.position.count;
+
+    /* FAIRY LIGHTS */
+
+    const bulbCount = 145;
+
+    const bulbGeometry = new THREE.SphereGeometry(
+      0.047, 8, 8
+    );
+
+    const bulbMaterial = new THREE.MeshStandardMaterial({
+      color: "#fff4c7",
+      emissive: "#ffbd42",
+      emissiveIntensity: 2.0,
+      roughness: 0.18
+    });
+
+    const bulbs = new THREE.InstancedMesh(
+      bulbGeometry,
+      bulbMaterial,
+      bulbCount
+    );
+
+    const bulbItems = [];
+
+    for (let i = 0; i < bulbCount; i++) {
+      const p = 0.025 + (i / (bulbCount - 1)) * 0.95;
+
+      bulbItems.push({
+        p,
+        position: garlandPoint(p),
+        phase: Math.random() * Math.PI * 2
+      });
+
+      dummy.position.copy(bulbItems[i].position);
+      dummy.scale.setScalar(0.0001);
+      dummy.updateMatrix();
+
+      bulbs.setMatrixAt(i, dummy.matrix);
+    }
+
+    bulbs.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    scene.add(bulbs);
+
+    /* COLOURFUL ORNAMENTS */
+
+    const ornaments = new THREE.Group();
+
+    const palette = [
+      "#d71932",
+      "#f4b323",
+      "#1fa45b",
+      "#e7edf2"
+    ];
+
+    const ballGeometry = new THREE.SphereGeometry(
+      0.105, 14, 14
+    );
+
+    const capGeometry = new THREE.CylinderGeometry(
+      0.023, 0.029, 0.045, 8
+    );
+
+    const capMaterial = new THREE.MeshStandardMaterial({
+      color: "#e8b943",
+      metalness: 0.85,
+      roughness: 0.25
+    });
+
+    const ornamentItems = [];
+
+    for (let i = 0; i < 88; i++) {
+      const p = 0.055 + Math.random() * 0.88;
+      const angle = i * 2.39996 + (Math.random() - 0.5) * 0.5;
+      const r = radiusAt(p) * (0.92 + Math.random() * 0.16);
+
+      const holder = new THREE.Group();
+
+      const ball = new THREE.Mesh(
+        ballGeometry,
+        new THREE.MeshStandardMaterial({
+          color: palette[i % palette.length],
+          roughness: 0.16,
+          metalness: 0.65
+        })
+      );
+
+      const cap = new THREE.Mesh(capGeometry, capMaterial);
+      cap.position.y = 0.11;
+
+      holder.add(ball, cap);
+
+      holder.position.set(
+        Math.cos(angle) * r,
+        BASE_Y + 0.12 + p * (TREE_HEIGHT - 0.55),
+        Math.sin(angle) * r
+      );
+
+      holder.scale.setScalar(0.0001);
+      ornaments.add(holder);
+
+      ornamentItems.push({
+        p,
+        holder,
+        scale: 0.78 + Math.random() * 0.42
+      });
+    }
+
+    scene.add(ornaments);
+
+    /* FIVE-POINT STAR */
+
+    function makeStar(outerRadius, innerRadius) {
+      const shape = new THREE.Shape();
+
+      for (let i = 0; i < 10; i++) {
+        const radius = i % 2 === 0
+          ? outerRadius
+          : innerRadius;
+
+        const angle = i * Math.PI / 5 - Math.PI / 2;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+
+        if (i === 0) shape.moveTo(x, y);
+        else shape.lineTo(x, y);
+      }
+
+      shape.closePath();
+      return shape;
+    }
+
+    const star = new THREE.Group();
+
+    const starGeometry = new THREE.ExtrudeGeometry(
+      makeStar(0.46, 0.2),
+      {
+        depth: 0.12,
+        bevelEnabled: true,
+        bevelThickness: 0.035,
+        bevelSize: 0.025,
+        bevelSegments: 2
+      }
+    );
+
+    starGeometry.center();
+
+    const starMaterial = new THREE.MeshStandardMaterial({
+      color: "#fff08a",
+      emissive: "#ffcc27",
+      emissiveIntensity: 2.3,
+      roughness: 0.2,
+      metalness: 0.28
+    });
+
+    star.add(new THREE.Mesh(starGeometry, starMaterial));
+
+    star.position.set(
+      0,
+      BASE_Y + TREE_HEIGHT + 0.32,
+      0
+    );
+
+    star.scale.setScalar(0.0001);
+    scene.add(star);
+
+    /* SNOWFALL */
+
+    const snowCount = 520;
+    const snowPositions = new Float32Array(snowCount * 3);
+    const snowSpeeds = new Float32Array(snowCount);
+
+    for (let i = 0; i < snowCount; i++) {
+      snowPositions[i * 3] = (Math.random() - 0.5) * 15;
+      snowPositions[i * 3 + 1] = Math.random() * 10 - 2.5;
+      snowPositions[i * 3 + 2] = (Math.random() - 0.5) * 14;
+
+      snowSpeeds[i] = 0.006 + Math.random() * 0.014;
+    }
+
+    const snowGeometry = new THREE.BufferGeometry();
+
+    snowGeometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(snowPositions, 3)
+    );
+
+    const snow = new THREE.Points(
+      snowGeometry,
+      new THREE.PointsMaterial({
+        color: "#eff8ff",
+        size: 0.065,
+        transparent: true,
+        opacity: 0.82,
+        depthWrite: false
+      })
+    );
+
+    scene.add(snow);
+
+    /* SANTA AND WISHES SEQUENCE */
+
+    let animationStart = performance.now();
+    let lastFrame = 0;
+    let sequenceStarted = false;
+    let santaMessageTimer = null;
+
+    function startSantaSequence() {
+      if (sequenceStarted) return;
+
+      sequenceStarted = true;
+
+      // Santa begins flying after the tree is fully grown.
+      santa.classList.remove("fly");
+      void santa.offsetWidth;
+      santa.classList.add("fly");
+
+      // Wishes appear while Santa is riding across the sky.
+      santaMessageTimer = setTimeout(() => {
+        message.classList.add("show");
+      }, 1800);
+    }
+
+    function replayAnimation() {
+      animationStart = performance.now();
+      sequenceStarted = false;
+
+      if (santaMessageTimer) {
+        clearTimeout(santaMessageTimer);
+        santaMessageTimer = null;
+      }
+
+      santa.classList.remove("fly");
+      message.classList.remove("show");
+
+      // Reset the animations so they can play again.
+      void santa.offsetWidth;
+      void message.offsetWidth;
+
+      controls.autoRotate = true;
+    }
+
+    replayButton.addEventListener(
+      "click",
+      replayAnimation
+    );
+
+    /* CHRISTMAS MELODY */
+
+    let audioContext = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+    let noteIndex = 0;
+    let nextNoteTime = 0;
+
+    // A simple instrumental rendition of
+    // "We Wish You a Merry Christmas".
+    const melody = [
+      [392, 0.34], [523, 0.34], [523, 0.18],
+      [587, 0.18], [523, 0.18], [494, 0.18],
+      [440, 0.38],
+
+      [440, 0.34], [440, 0.34], [587, 0.34],
+      [587, 0.18], [659, 0.18], [587, 0.18],
+      [523, 0.18], [494, 0.38],
+
+      [392, 0.34], [523, 0.34], [523, 0.18],
+      [587, 0.18], [523, 0.18], [494, 0.18],
+      [440, 0.38],
+
+      [440, 0.34], [440, 0.34], [494, 0.34],
+      [494, 0.18], [523, 0.18], [494, 0.18],
+      [587, 0.18], [523, 0.55]
+    ];
+
+    function playNote(frequency, duration, time) {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = "sine";
+
+      oscillator.frequency.setValueAtTime(
+        frequency,
+        time
+      );
+
+      gain.gain.setValueAtTime(0.0001, time);
+
+      gain.gain.linearRampToValueAtTime(
+        0.075,
+        time + 0.035
+      );
+
+      gain.gain.setValueAtTime(
+        0.055,
+        time + duration * 0.65
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        time + duration
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start(time);
+      oscillator.stop(time + duration + 0.03);
+    }
+
+    function scheduleMusic() {
+      if (!musicPlaying || !audioContext) return;
+
+      while (
+        nextNoteTime < audioContext.currentTime + 0.5
+      ) {
+        const note = melody[noteIndex];
+
+        playNote(
+          note[0],
+          note[1],
+          nextNoteTime
+        );
+
+        nextNoteTime += note[1] + 0.06;
+        noteIndex = (noteIndex + 1) % melody.length;
+      }
+    }
+
+    async function startMusic() {
+      try {
+        if (!audioContext) {
+          const AudioContextClass =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+          if (!AudioContextClass) {
+            musicButton.textContent = "Music unavailable";
+            return;
+          }
+
+          audioContext = new AudioContextClass();
+        }
+
+        await audioContext.resume();
+
+        if (musicPlaying) return;
+
+        musicPlaying = true;
+        nextNoteTime = audioContext.currentTime + 0.05;
+
+        musicTimer = setInterval(scheduleMusic, 100);
+
+        musicButton.textContent = "♫ Turn Music Off";
+
+      } catch (error) {
+        musicButton.textContent = "Tap to Play Music";
+      }
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+
+      if (musicTimer) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+      }
+
+      if (audioContext) {
+        audioContext.suspend();
+      }
+
+      musicButton.textContent = "♫ Play Christmas Music";
+    }
+
+    musicButton.addEventListener("click", () => {
+      if (musicPlaying) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    });
+
+    /* RESPONSIVE DISPLAY */
+
+    function resize() {
+      const width = Math.max(1, window.innerWidth);
+      const height = Math.max(1, window.innerHeight);
+
+      camera.aspect = width / height;
+      camera.fov = width < height ? 43 : 39;
+      camera.updateProjectionMatrix();
+
+      renderer.setSize(width, height, false);
+
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio || 1, 1.5)
+      );
+    }
+
+    window.addEventListener(
+      "resize",
+      resize,
+      { passive: true }
+    );
+
+    resize();
+
+    /* MAIN ANIMATION */
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      if (now - lastFrame < 15) return;
+      lastFrame = now;
+
+      const raw = clamp(
+        (now - animationStart) / GROW_MS,
+        0,
+        1
+      );
+
+      const progress = easeOut(raw);
+
+      // Grow the tree trunk.
+      const trunkScale = clamp(raw * 4.5, 0, 1);
+
+      trunk.scale.setScalar(
+        Math.max(0.0001, trunkScale)
+      );
+
+      // Grow the tree foliage.
+      for (let i = 0; i < foliageItems.length; i++) {
+        const item = foliageItems[i];
+
+        const local = clamp(
+          (progress - item.p * 0.82) / 0.18,
+          0,
+          1
+        );
+
+        const scaleFactor = Math.max(
+          0.0001,
+          easeOut(local)
+        );
+
+        dummy.position.copy(item.position);
+        dummy.rotation.copy(item.rotation);
+        dummy.scale.setScalar(
+          item.scale * scaleFactor
+        );
+
+        dummy.updateMatrix();
+        foliage.setMatrixAt(i, dummy.matrix);
+      }
+
+      foliage.instanceMatrix.needsUpdate = true;
+
+      // Reveal the golden garland.
+      garland.geometry.setDrawRange(
+        0,
+        Math.floor(garlandIndexCount * progress)
+      );
+
+      // Illuminate the fairy lights.
+      const pulse = 0.78 + 0.22 * Math.sin(now * 0.004);
+
+      for (let i = 0; i < bulbItems.length; i++) {
+        const item = bulbItems[i];
+        const reached = progress >= item.p ? 1 : 0;
+
+        const twinkle =
+          0.75 + 0.3 * Math.sin(
+            now * 0.005 + item.phase
+          );
+
+        dummy.position.copy(item.position);
+        dummy.rotation.set(0, 0, 0);
+
+        dummy.scale.setScalar(
+          Math.max(0.0001, reached * twinkle)
+        );
+
+        dummy.updateMatrix();
+        bulbs.setMatrixAt(i, dummy.matrix);
+      }
+
+      bulbs.instanceMatrix.needsUpdate = true;
+
+      bulbMaterial.emissiveIntensity =
+        1.7 + 0.65 * pulse;
+
+      // Reveal the ornaments.
+      for (const item of ornamentItems) {
+        const local = clamp(
+          (progress - item.p * 0.88) / 0.12,
+          0,
+          1
+        );
+
+        item.holder.scale.setScalar(
+          Math.max(
+            0.0001,
+            easeOut(local) * item.scale
+          )
+        );
+      }
+
+      // Reveal and glow the star.
+      const starProgress = clamp(
+        (raw - 0.82) / 0.18,
+        0,
+        1
+      );
+
+      const starScale = easeOut(starProgress);
+
+      star.scale.setScalar(
+        Math.max(0.0001, starScale)
+      );
+
+      star.rotation.y = now * 0.00065;
+
+      starMaterial.emissiveIntensity =
+        2.0 + 0.65 * Math.sin(now * 0.004);
+
+      starLight.intensity =
+        2.5 * starScale *
+        (0.85 + 0.2 * Math.sin(now * 0.004));
+
+      // Falling snow.
+      const positions = snow.geometry.attributes.position;
+
+      for (let i = 0; i < snowCount; i++) {
+        let x =
+          positions.getX(i) +
+          Math.sin(now * 0.0008 + i) * 0.003;
+
+        let y =
+          positions.getY(i) - snowSpeeds[i];
+
+        if (y < BASE_Y - 0.5) {
+          y = 7.5;
+          x = (Math.random() - 0.5) * 15;
+        }
+
+        positions.setXYZ(
+          i,
+          x,
+          y,
+          positions.getZ(i)
+        );
+      }
+
+      positions.needsUpdate = true;
+
+      // Start Santa only when the tree is fully grown.
+      if (raw >= 1 && !sequenceStarted) {
+        startSantaSequence();
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    /* HANDLE WEBGL INTERRUPTION */
+
+    let isRunning = true;
+
+    canvas.addEventListener(
+      "webglcontextlost",
+      event => {
+        event.preventDefault();
+        isRunning = false;
+
+        showError(
+          "The graphics context was interrupted. Reload the page to restart the Christmas tree."
+        );
+      },
+      false
+    );
+
+    function renderLoop(now) {
+      if (!isRunning) return;
+      animate(now);
+    }
+
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        if (!document.hidden && !isRunning) {
+          isRunning = true;
+          animationStart = performance.now();
+          lastFrame = 0;
+          requestAnimationFrame(renderLoop);
+        }
+      }
+    );
+
+    requestAnimationFrame(renderLoop);
+
+  </script>
+</body>
+</html>
